@@ -9,5 +9,7 @@ const { createSqliteDb } = require('./sqlite-shim');
   const db = createSqliteDb();
   await init(db);
   const port = process.env.PORT || 3100;
-  createServer(db).listen(port, () => console.log(`개발용(SQLite 메모리) 서버: http://localhost:${port}`));
+  // 환경변수로 시연 모드를 켤 수 있어요: EMAIL_VERIFICATION=off, ADMIN_TOKEN=16자_이상_문자열
+  const verifyEmail = String(process.env.EMAIL_VERIFICATION || '').toLowerCase() !== 'off';
+  createServer(db, { verifyEmail, adminToken: process.env.ADMIN_TOKEN }).listen(port, () => console.log(`개발용(SQLite 메모리) 서버: http://localhost:${port}`));
 })();

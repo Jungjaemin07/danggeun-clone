@@ -19,7 +19,7 @@ header.top .iconbtn:active{background:var(--bg)}
 .dong-select{appearance:none;border:0;background:none;font-size:18px;font-weight:800;padding:0 4px;max-width:150px}
 main{flex:1;overflow-y:auto;background:var(--card)}
 nav.tabs{display:flex;border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{flex:1;text-align:center;padding:8px 0 7px;font-size:11px;color:var(--sub);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs a{position:relative;flex:1;text-align:center;padding:8px 0 7px;font-size:11px;color:var(--sub);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px}
 nav.tabs a .ic{font-size:21px;filter:grayscale(1);opacity:.7}
 nav.tabs a.on{color:var(--ink);font-weight:700}
 nav.tabs a.on .ic{filter:none;opacity:1}
@@ -66,6 +66,13 @@ nav.tabs a.on .ic{filter:none;opacity:1}
 .btn{background:var(--orange);color:#fff;font-weight:700;padding:11px 18px;border-radius:8px}
 .btn.gray{background:var(--bg);color:var(--ink)}
 .btn.red{background:#fff0f0;color:var(--red)}
+.bottombar .btn{padding:11px 13px;white-space:nowrap}
+.bottombar.owner{gap:8px}
+.dlg-warn{background:#fff0f0;color:var(--red);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.6;margin:0 0 12px}
+.blockrow{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.blockrow .mid{flex:1;min-width:0}
+.blockrow .btn{padding:8px 14px}
+.menu .row.danger span:first-child{color:var(--red)}
 .btn:disabled{opacity:.5}
 .form{padding:16px;display:flex;flex-direction:column;gap:16px}
 .form label{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
@@ -139,6 +146,36 @@ nav.tabs a.on .ic{filter:none;opacity:1}
 .auth input:focus,.auth select:focus{border-color:var(--orange)}
 .auth .err{color:var(--red);font-size:13px;min-height:18px;margin:0}
 .auth .btn{padding:13px}
+.nbadge{position:absolute;top:3px;left:calc(50% + 8px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;font-style:normal}
+.nbadge[hidden]{display:none}
+.ubadge{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--orange);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.chat-row.unread .last{color:var(--ink);font-weight:700}
+.toast.top{top:64px;bottom:auto;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis;animation-duration:4.5s;background:rgba(33,37,41,.96)}
+.toast.click{cursor:pointer}
+.stars{color:#f5a524;letter-spacing:1px}
+.tradebox{margin:14px 0 4px;padding:12px 14px;border-radius:10px;background:var(--orange-soft);font-size:14px;line-height:1.6}
+.tradebox .rv{margin-top:6px;padding:8px 10px;background:#fff;border-radius:8px}
+.tradebox .rv small{display:block;color:var(--sub);font-size:11px;margin-top:2px}
+.starpick{display:flex;gap:4px;justify-content:center;margin:6px 0 12px}
+.starpick button{font-size:34px;color:#d5d9de;line-height:1}
+.starpick button.on{color:#f5a524}
+textarea.dlg-input{resize:none;font-size:15px}
+.rating-sum{margin-top:10px;font-size:14px}
+.rvrow{padding:12px 16px;border-bottom:1px solid var(--line)}
+.rvrow .top{display:flex;gap:8px;align-items:center;font-size:13px}
+.rvrow .top small{margin-left:auto;color:var(--sub)}
+.rvrow .cm{margin-top:4px;line-height:1.5;word-break:break-word}
+.rvrow .it{margin-top:2px;color:var(--sub);font-size:12px}
+.astats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 16px}
+.astats div{background:var(--bg);border-radius:10px;padding:10px 6px;text-align:center;font-size:11px;color:var(--sub)}
+.astats b{display:block;font-size:18px;color:var(--ink)}
+.arow{padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6}
+.arow small{color:var(--sub)}
+.arow a{color:var(--orange)}
+.arow .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.arow .acts .btn{padding:6px 10px;font-size:13px}
+.arow .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;background:#fff0f0;color:var(--red);margin-left:4px}
+.adminlogin{padding:24px 16px;display:flex;flex-direction:column;gap:12px}
 /* ───── PC 화면 (900px 이상) ───── */
 @media (min-width:900px){
   html,body{background:#e9ebee}
@@ -153,6 +190,7 @@ nav.tabs a.on .ic{filter:none;opacity:1}
   nav.tabs a:hover{background:var(--bg)}
   nav.tabs a.on{background:var(--orange-soft);color:var(--orange)}
   nav.tabs a .ic{font-size:20px}
+  .nbadge{top:50%;left:auto;right:12px;transform:translateY(-50%)}
   .fab{bottom:24px;right:28px}
   .chips{flex-wrap:wrap;overflow:visible}
   .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px 18px;padding:18px}
@@ -173,8 +211,9 @@ nav.tabs a.on .ic{filter:none;opacity:1}
 <script>
 // ───────── 유틸 ─────────
 const $app = document.getElementById('app');
-const state = { me: null, meta: null, cat: '', q: '', homeScroll: 0 };
+const state = { me: null, meta: null, cat: '', q: '', homeScroll: 0, unread: 0 };
 let poller = null;
+let chatListener = null; // 지금 열려 있는 채팅방 (실시간 메시지를 받아 화면에 붙여요)
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const won = (n) => (n === 0 ? '나눔 🧡' : Number(n).toLocaleString('ko-KR') + '원');
@@ -188,9 +227,14 @@ function ago(ts) {
 const clock = (ts) => new Date(ts).toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
 function mannerColor(t) { return t < 32 ? '#3b82f6' : t < 36.5 ? '#38b2ac' : t < 40 ? '#2fb36a' : t < 45 ? '#f5a524' : '#ff6f0f'; }
 function mannerBar(t) { return `<div class="bar"><i style="width:${Math.min(100, t)}%;background:${mannerColor(t)}"></i></div>`; }
-function toast(msg) {
+// o.hash가 있으면 누르면 그 화면으로 이동하는 알림 (화면 위쪽, 조금 더 오래 보여요)
+function toast(msg, o = {}) {
   const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
-  $app.appendChild(el); setTimeout(() => el.remove(), 2300);
+  if (o.hash) {
+    document.querySelectorAll('.toast.top').forEach((x) => x.remove());
+    el.classList.add('top', 'click'); el.onclick = () => { el.remove(); go(o.hash); };
+  }
+  $app.appendChild(el); setTimeout(() => el.remove(), o.hash ? 4600 : 2300);
 }
 async function api(path, opts = {}) {
   const res = await fetch('/api' + path, {
@@ -200,7 +244,7 @@ async function api(path, opts = {}) {
   });
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && !opts.noRedirect && !path.startsWith('/auth/')) {
-    state.me = null;
+    state.me = null; disconnectWs();
     if (location.hash !== '#/login') go('#/login');
     throw new Error('로그인이 필요해요');
   }
@@ -209,15 +253,20 @@ async function api(path, opts = {}) {
 }
 const thumb = (it) => (it.hasImage ? `<img src="/api/items/${it.id}/image" alt="" loading="lazy">` : esc(it.emoji));
 const go = (hash) => { location.hash = hash; };
+// 현재 화면을 기록에 남기지 않고 바꿔요. (수정·글쓰기를 마친 뒤 뒤로가기를 누르면 그 화면으로 돌아오지 않게)
+const goReplace = (hash) => location.replace(hash);
 
 // ───────── 레이아웃 ─────────
 function shell({ title, left = '', right = '', body, bottom = '', tab = null, fab = '', narrow = false }) {
-  clearInterval(poller);
+  clearInterval(poller); chatListener = null;
   $app.className = [tab ? 'has-tabs' : '', narrow ? 'narrow' : ''].join(' ').trim();
   const tabs = tab ? `<nav class="tabs">
     ${[['home', '🏠', '홈', '#/'], ['likes', '🤍', '관심', '#/likes'], ['chats', '💬', '채팅', '#/chats'], ['me', '👤', '나의 당근', '#/me']]
-      .map(([k, ic, l, h]) => `<a href="${h}" class="${tab === k ? 'on' : ''}"><span class="ic">${ic}</span>${l}</a>`).join('')}</nav>` : '';
+      .map(([k, ic, l, h]) => `<a href="${h}" class="${tab === k ? 'on' : ''}"><span class="ic">${ic}</span>${l}${k === 'chats' ? `<i class="nbadge" ${state.unread ? '' : 'hidden'}>${state.unread > 99 ? '99+' : state.unread}</i>` : ''}</a>`).join('')}</nav>` : '';
+  // 화면이 바뀌어도 방금 띄운 알림 메시지는 남겨 둬요 (예: "상태를 변경했어요" 뒤에 화면을 다시 그릴 때)
+  const toasts = [...$app.querySelectorAll('.toast')];
   $app.innerHTML = `<header class="top">${left}${title}${right}</header><main id="main">${body}</main>${fab}${bottom}${tabs}`;
+  toasts.forEach((t) => $app.appendChild(t));
 }
 const backBtn = `<button class="iconbtn" onclick="history.length>1?history.back():go('#/')" aria-label="뒤로">←</button>`;
 
@@ -247,7 +296,7 @@ async function viewHome() {
     tab: 'home',
   });
   document.getElementById('dong').onchange = async (e) => {
-    try { state.me = await api('/me', { method: 'PATCH', body: { dong: e.target.value } }); loadList(); toast(`내 동네를 ${state.me.dong}(으)로 바꿨어요`); }
+    try { dongChanged(await api('/me', { method: 'PATCH', body: { dong: e.target.value } })); loadList(); }
     catch (err) { toast(err.message); }
   };
   document.querySelectorAll('.chip').forEach((b) => (b.onclick = () => {
@@ -286,24 +335,40 @@ async function viewItem(id) {
   const mine = it.sellerId === state.me.id;
   const s = it.seller;
   const body = `<div class="detail"><div class="hero">${thumb(it)}</div><div class="side">
-    <div class="seller"><div class="avatar">🧑</div><div><div class="nm">${esc(s.nickname)}</div><div class="sub">${esc(s.dong)}</div></div>
+    <div class="seller" style="cursor:pointer" onclick="go('#/user/${it.sellerId}')"><div class="avatar">🧑</div><div><div class="nm">${esc(s.nickname)}</div><div class="sub">${esc(s.dong)}</div></div>
       <div class="manner"><div class="t" style="color:${mannerColor(s.manner)}">${s.manner.toFixed(1)}℃</div>${mannerBar(s.manner)}<div class="sub" style="font-size:11px;color:var(--sub);margin-top:3px">매너온도</div></div></div>
     <div class="body">
       <h2>${it.status !== 'sale' ? `<span class="badge ${it.status}">${it.status === 'reserved' ? '예약중' : '거래완료'}</span>` : ''}${esc(it.title)}</h2>
       <div class="cat">${esc(it.category)} · ${ago(it.createdAt)}</div>
       <div class="desc">${esc(it.desc) || '설명이 없어요.'}</div>
+      <div id="tradebox"></div>
       <div class="stat">관심 ${it.likeCount} · 채팅 ${it.chatCount} · 조회 ${it.views}</div>
     </div></div></div>`;
   const bottom = mine
-    ? `<div class="bottombar"><div class="pr">${won(it.price)}</div>
-        <button class="btn gray" id="stbtn">상태 변경</button><button class="btn red" id="delbtn">삭제</button></div>`
+    ? `<div class="bottombar owner"><div class="pr">${won(it.price)}</div>
+        <button class="btn gray" id="stbtn">상태 변경</button><button class="btn gray" id="editbtn">수정</button><button class="btn red" id="delbtn">삭제</button></div>`
     : `<div class="bottombar"><button class="heart" id="likebtn">${it.liked ? '❤️' : '🤍'}</button><div class="pr">${won(it.price)}</div>
         <button class="btn" id="chatbtn" ${it.status === 'sold' ? 'disabled' : ''}>채팅하기</button></div>`;
-  shell({ title: '<h1></h1>', left: backBtn, body, bottom });
+  shell({
+    title: '<h1></h1>', left: backBtn, body, bottom,
+    right: mine ? '' : `<button class="iconbtn" id="more" aria-label="더보기">⋯</button>`,
+  });
 
+  if (it.status === 'sold') loadTrade(it);
   if (mine) {
+    document.getElementById('editbtn').onclick = () => goReplace('#/edit/' + it.id);
     document.getElementById('stbtn').onclick = () => openSheet('거래 상태', [['sale', '판매중'], ['reserved', '예약중'], ['sold', '거래완료']], it.status, async (v) => {
-      try { await api('/items/' + it.id, { method: 'PATCH', body: { status: v } }); toast('상태를 변경했어요'); viewItem(it.id); } catch (e) { toast(e.message); }
+      const save = async (extra = {}) => {
+        try { await api('/items/' + it.id, { method: 'PATCH', body: { status: v, ...extra } }); toast('상태를 변경했어요'); viewItem(it.id); } catch (e) { toast(e.message); }
+      };
+      if (v !== 'sold') return save();
+      // 거래완료: 이 글로 채팅한 사람 중 구매자를 고르면, 서로 후기를 남길 수 있어요
+      try {
+        const { buyers } = await api(`/items/${it.id}/buyers`);
+        if (!buyers.length) return save();
+        openSheet('누구와 거래했나요?', [...buyers.map((b) => [String(b.id), `${b.nickname} (${b.dong})`]), ['none', '앱 밖에서 거래했어요']], '',
+          (pick) => save(pick === 'none' ? {} : { buyerId: Number(pick) }));
+      } catch (e) { toast(e.message); }
     });
     document.getElementById('delbtn').onclick = () => askConfirm('이 게시글을 삭제할까요?', '삭제', async () => {
       try { await api('/items/' + it.id, { method: 'DELETE' }); toast('삭제했어요'); go('#/'); } catch (e) { toast(e.message); }
@@ -323,7 +388,32 @@ async function viewItem(id) {
     document.getElementById('chatbtn').onclick = async () => {
       try { const c = await api('/chats', { method: 'POST', body: { itemId: it.id } }); go('#/chat/' + c.id); } catch (e) { toast(e.message); }
     };
+    document.getElementById('more').onclick = () => openSheet('더보기', [['item', '🚨 게시글 신고하기'], ['user', '🚨 판매자 신고하기'], ['block', '🚫 판매자 차단하기']], '', (v) => {
+      if (v === 'item') reportFlow(`/items/${it.id}/report`);
+      else if (v === 'user') reportFlow(`/users/${it.sellerId}/report`);
+      else blockFlow(it.sellerId, it.seller.nickname, () => go('#/'));
+    });
   }
+}
+// 내 동네가 바뀌면 서버가 내 글도 함께 옮겨요 (옮긴 개수는 movedItems로 알려줘요)
+function dongChanged(me) {
+  const n = me.movedItems; delete me.movedItems;
+  state.me = me;
+  toast(n ? `내 동네를 ${me.dong}(으)로 바꾸고, 내 글 ${n}개도 옮겼어요` : `내 동네를 ${me.dong}(으)로 바꿨어요`);
+}
+// 신고: 사유를 고르면 바로 접수해요
+function reportFlow(path) {
+  openSheet('신고 사유를 선택해 주세요', state.meta.reportReasons.map((r) => [r.id, r.label]), '', async (reason) => {
+    try {
+      const r = await api(path, { method: 'POST', body: { reason } });
+      toast(r.already ? '이미 신고한 대상이에요' : '신고가 접수됐어요');
+    } catch (e) { toast(e.message); }
+  });
+}
+function blockFlow(userId, nickname, done) {
+  askConfirm(`${nickname}님을 차단할까요?`, '차단', async () => {
+    try { await api(`/users/${userId}/block`, { method: 'POST' }); toast('차단했어요. 설정에서 해제할 수 있어요'); done(); } catch (e) { toast(e.message); }
+  }, '이 사용자의 게시글과 채팅이 보이지 않고, 서로 메시지를 보낼 수 없어요.');
 }
 function openSheet(title, options, current, onPick) {
   const bg = document.createElement('div'); bg.className = 'modal-bg';
@@ -343,30 +433,69 @@ function askText(title, value, onOk, hint = '') {
   bg.querySelector('form').onsubmit = (e) => { e.preventDefault(); const v = input.value.trim(); bg.remove(); onOk(v); };
   $app.appendChild(bg); input.focus(); input.select();
 }
-function askConfirm(title, okLabel, onOk) {
+function askConfirm(title, okLabel, onOk, detail = '') {
   const bg = document.createElement('div'); bg.className = 'modal-bg';
-  bg.innerHTML = `<div class="sheet"><h3>${esc(title)}</h3><div class="dlg-btns"><button class="btn gray" data-x>취소</button><button class="btn red" data-ok>${esc(okLabel)}</button></div></div>`;
+  bg.innerHTML = `<div class="sheet"><h3>${esc(title)}</h3>${detail ? `<p class="dlg-hint" style="font-size:13px;line-height:1.6;word-break:keep-all">${esc(detail)}</p>` : ''}<div class="dlg-btns"><button class="btn gray" data-x>취소</button><button class="btn red" data-ok>${esc(okLabel)}</button></div></div>`;
   bg.onclick = (e) => { if (e.target === bg || e.target.hasAttribute('data-x')) bg.remove(); if (e.target.hasAttribute('data-ok')) { bg.remove(); onOk(); } };
   $app.appendChild(bg);
+}
+// 비밀번호 확인 입력창 (회원 탈퇴 등). 틀리면 창을 닫지 않고 오류를 보여줘요.
+function askPassword(title, warning, okLabel, onOk) {
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<form class="sheet"><h3>${esc(title)}</h3>
+    <p class="dlg-warn">${esc(warning)}</p>
+    <input class="dlg-input" type="password" autocomplete="current-password" placeholder="비밀번호">
+    <p class="dlg-hint" id="pwerr" style="color:var(--red);min-height:18px"></p>
+    <div class="dlg-btns"><button type="button" class="btn gray" data-x>취소</button><button class="btn red">${esc(okLabel)}</button></div></form>`;
+  const input = bg.querySelector('input'), err = bg.querySelector('#pwerr'), ok = bg.querySelector('.btn.red');
+  bg.onclick = (e) => { if (e.target === bg || e.target.hasAttribute('data-x')) bg.remove(); };
+  bg.querySelector('form').onsubmit = async (e) => {
+    e.preventDefault(); err.textContent = ''; ok.disabled = true;
+    try { await onOk(input.value); bg.remove(); }
+    catch (ex) { err.textContent = ex.message; ok.disabled = false; input.select(); }
+  };
+  $app.appendChild(bg); input.focus();
 }
 
 // ───────── 화면: 글쓰기 ─────────
 const EMOJIS = ['📦', '📱', '💻', '🎧', '👕', '👟', '📚', '🪑', '🧸', '🚲', '🎮', '🍳', '🌱', '🧥', '⌚', '📷'];
-function viewWrite() {
-  let image = null, emoji = '📦';
+// editId가 있으면 내 게시글 수정, 없으면 새 글쓰기
+async function viewWrite(editId) {
+  let it = null;
+  if (editId) {
+    shell({ title: '<h1>게시글 수정</h1>', left: backBtn, narrow: true, body: '<div class="loading">불러오는 중…</div>' });
+    try { it = await api('/items/' + editId); }
+    catch (e) { shell({ title: '<h1>게시글 수정</h1>', left: backBtn, narrow: true, body: emptyBox('😢', esc(e.message)) }); return; }
+    if (it.sellerId !== state.me.id) { toast('내 게시글만 수정할 수 있어요'); return goReplace('#/item/' + editId); }
+  }
+  // image: undefined = 그대로 둠, 문자열 = 새 사진, null = 기존 사진 삭제
+  let image = undefined, emoji = it ? it.emoji : '📦';
+  const hadImage = Boolean(it && it.hasImage);
   shell({
-    title: '<h1>내 물건 팔기</h1>', left: backBtn, narrow: true,
-    right: `<button class="btn" id="submit" style="padding:7px 14px">완료</button>`,
+    title: `<h1>${it ? '게시글 수정' : '내 물건 팔기'}</h1>`, narrow: true,
+    // 수정 중 뒤로가기는 그 글의 상세 화면으로 (수정 화면은 기록에서 상세 화면으로 교체돼 있어요)
+    left: it ? `<button class="iconbtn" onclick="goReplace('#/item/${it.id}')" aria-label="뒤로">←</button>` : backBtn,
+    right: `<button class="btn" id="submit" style="padding:7px 14px">${it ? '저장' : '완료'}</button>`,
     body: `<form class="form" onsubmit="return false">
-      <div><label>사진</label><div class="photo"><label class="box" id="box">📷<br>사진 추가<input type="file" id="file" accept="image/*" hidden></label>
+      <div><label>사진</label><div class="photo"><label class="box" id="box"><span id="boxin"></span><input type="file" id="file" accept="image/*" hidden></label>
         <div class="emojis" id="emojis">${EMOJIS.map((e) => `<button type="button" data-e="${e}" class="${e === emoji ? 'on' : ''}">${e}</button>`).join('')}</div></div>
-        <div style="font-size:12px;color:var(--sub);margin-top:6px">사진이 없으면 선택한 이모지가 대표 이미지로 쓰여요.</div></div>
-      <div><label>제목</label><input type="text" id="title" maxlength="60" placeholder="제목"></div>
-      <div><label>카테고리</label><select id="cat"><option value="">카테고리 선택</option>${state.meta.categories.map((c) => `<option>${esc(c)}</option>`).join('')}</select></div>
-      <div><label>가격 (0원이면 나눔)</label><input type="number" id="price" min="0" inputmode="numeric" placeholder="₩ 가격을 입력해주세요"></div>
-      <div><label>자세한 설명</label><textarea id="desc" maxlength="2000" placeholder="${esc(state.me.dong)}에 올릴 게시글 내용을 작성해 주세요."></textarea></div>
+        <div style="font-size:12px;color:var(--sub);margin-top:6px">사진이 없으면 선택한 이모지가 대표 이미지로 쓰여요.</div>
+        <button type="button" class="linkbtn" id="rmphoto" style="padding:4px 0;margin-top:2px">사진 삭제</button></div>
+      <div><label>제목</label><input type="text" id="title" maxlength="60" placeholder="제목" value="${esc(it ? it.title : '')}"></div>
+      <div><label>카테고리</label><select id="cat"><option value="">카테고리 선택</option>${state.meta.categories.map((c) => `<option ${it && it.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+      <div><label>판매 동네</label><select id="dongsel">${state.meta.dongs.map((d) => `<option ${d === (it ? it.dong : state.me.dong) ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
+        <div style="font-size:12px;color:var(--sub);margin-top:6px">내 동네를 바꾸면, 내 동네에 올린 내 글도 함께 옮겨져요.</div></div>
+      <div><label>가격 (0원이면 나눔)</label><input type="number" id="price" min="0" inputmode="numeric" placeholder="₩ 가격을 입력해주세요" value="${it ? it.price : ''}"></div>
+      <div><label>자세한 설명</label><textarea id="desc" maxlength="2000" placeholder="${esc(state.me.dong)}에 올릴 게시글 내용을 작성해 주세요.">${esc(it ? it.desc : '')}</textarea></div>
     </form>`,
   });
+  const refreshPhoto = () => {
+    const cur = image === undefined ? (hadImage ? `/api/items/${it.id}/image` : null) : image;
+    document.getElementById('boxin').innerHTML = cur ? `<img src="${cur}" alt="">` : '📷<br>사진 추가';
+    document.getElementById('rmphoto').style.display = cur ? '' : 'none';
+  };
+  refreshPhoto();
+  document.getElementById('rmphoto').onclick = () => { image = hadImage ? null : undefined; refreshPhoto(); };
   document.getElementById('emojis').onclick = (e) => {
     const b = e.target.closest('button'); if (!b) return;
     emoji = b.dataset.e;
@@ -374,17 +503,21 @@ function viewWrite() {
   };
   document.getElementById('file').onchange = async (e) => {
     const f = e.target.files[0]; if (!f) return;
-    try { image = await shrink(f, 800); document.getElementById('box').innerHTML = `<img src="${image}" alt=""><input type="file" id="file" accept="image/*" hidden>`; }
+    try { image = await shrink(f, 800); refreshPhoto(); }
     catch { toast('이미지를 불러오지 못했어요'); }
   };
   document.getElementById('submit').onclick = async (e) => {
-    const body = { title: val('title'), category: val('cat'), price: val('price'), desc: val('desc'), emoji, image };
+    const btn = e.currentTarget;
+    const body = { title: val('title'), category: val('cat'), dong: val('dongsel'), price: val('price'), desc: val('desc'), emoji };
+    if (image !== undefined) body.image = image;
     if (!body.title) return toast('제목을 입력해 주세요');
     if (!body.category) return toast('카테고리를 선택해 주세요');
     if (body.price === '') return toast('가격을 입력해 주세요');
-    e.target.disabled = true;
-    try { const it = await api('/items', { method: 'POST', body }); toast('게시글을 올렸어요'); go('#/item/' + it.id); }
-    catch (err) { toast(err.message); e.target.disabled = false; }
+    btn.disabled = true;
+    try {
+      const saved = it ? await api('/items/' + it.id, { method: 'PATCH', body }) : await api('/items', { method: 'POST', body });
+      toast(it ? '게시글을 수정했어요' : '게시글을 올렸어요'); goReplace('#/item/' + saved.id);
+    } catch (err) { toast(err.message); btn.disabled = false; }
   };
 }
 const val = (id) => document.getElementById(id).value.trim();
@@ -415,10 +548,12 @@ async function viewChats() {
   shell({ title: '<h1>채팅</h1>', body: '<div class="loading">불러오는 중…</div>', tab: 'chats' });
   try {
     const chats = await api('/chats');
+    setUnread(chats.reduce((n, c) => n + c.unread, 0));
     document.getElementById('main').innerHTML = chats.length ? chats.map((c) => `
-      <div class="chat-row" onclick="go('#/chat/${c.id}')"><div class="avatar">🧑</div>
+      <div class="chat-row ${c.unread ? 'unread' : ''}" onclick="go('#/chat/${c.id}')"><div class="avatar">🧑</div>
         <div class="mid"><div class="nm">${esc(c.other.nickname)}<small>${esc(c.other.dong)} · ${ago(c.lastAt)}</small></div>
         <div class="last">${esc(c.lastMessage || '대화를 시작해 보세요')}</div></div>
+        ${c.unread ? `<span class="ubadge">${c.unread > 99 ? '99+' : c.unread}</span>` : ''}
         <div class="mini">${c.item ? thumb(c.item) : '❔'}</div></div>`).join('')
       : emptyBox('💬', '아직 채팅이 없어요.<br>마음에 드는 물건에서 채팅을 시작해 보세요.');
   } catch (e) { document.getElementById('main').innerHTML = emptyBox('⚠️', esc(e.message)); }
@@ -453,8 +588,13 @@ async function viewChat(id) {
     if (fresh.length) { msgs = msgs.concat(fresh); render(); }
   };
   render();
+  // 실시간 연결로 새 메시지를 받아요. 연결이 끊겨 있을 때만 3초마다 확인하고, 연결돼 있어도 20초마다 한 번 놓친 게 없는지 확인해요.
+  chatListener = { id: Number(id), add: (m) => addMsgs([m]) };
+  refreshUnread();
+  let tick = 0;
   poller = setInterval(async () => {
     if (document.hidden) return;
+    if (wsOpen() && ++tick % 7) return;
     try { const last = msgs.length ? msgs[msgs.length - 1].id : 0; addMsgs((await api(`/chats/${id}?after=${last}`)).messages); } catch {}
   }, 3000);
   document.getElementById('form').onsubmit = async (e) => {
@@ -464,7 +604,10 @@ async function viewChat(id) {
     try { addMsgs([await api(`/chats/${id}/messages`, { method: 'POST', body: { text } })]); }
     catch (err) { toast(err.message); input.value = text; }
   };
-  document.getElementById('more').onclick = () => openSheet('거래 후 매너 평가', [['good', '👍 친절하고 약속을 잘 지켜요 (+0.5℃)'], ['bad', '👎 불편했어요 (−0.5℃)']], '', async (v) => {
+  document.getElementById('more').onclick = () => openSheet('더보기', [['profile', '👤 프로필·거래 후기 보기'], ['good', '👍 매너 좋아요 (+0.5℃)'], ['bad', '👎 불편했어요 (−0.5℃)'], ['report', '🚨 신고하기'], ['block', '🚫 차단하기']], '', async (v) => {
+    if (v === 'profile') return go('#/user/' + chat.other.id);
+    if (v === 'report') return reportFlow(`/users/${chat.other.id}/report`);
+    if (v === 'block') return blockFlow(chat.other.id, chat.other.nickname, () => go('#/chats'));
     try { const u = await api(`/users/${chat.other.id}/review`, { method: 'POST', body: { rating: v } }); toast(`${u.nickname}님의 매너온도: ${u.manner.toFixed(1)}℃`); }
     catch (err) { toast(err.message); }
   });
@@ -484,28 +627,71 @@ async function viewMe() {
       <div class="menu">
         <div class="row" id="rowDong"><span>내 동네 설정</span><span class="v">${esc(m.dong)} ›</span></div>
         <div class="row" id="rowNick"><span>닉네임 변경</span><span class="v">${esc(m.nickname)} ›</span></div>
+        <div class="row" id="rowReviews"><span>받은 거래 후기</span><span class="v">›</span></div>
+        ${'Notification' in window ? `<div class="row" id="rowNotif"><span>브라우저 알림</span><span class="v">${notifLabel()} ›</span></div>` : ''}
+        <div class="row" id="rowBlocks"><span>차단 관리</span><span class="v">›</span></div>
         <div class="row" id="rowOut"><span>로그아웃</span><span class="v">›</span></div>
+        <div class="row danger" id="rowDel"><span>회원 탈퇴</span><span class="v">›</span></div>
       </div>
       <div class="section-title">내 판매 상품 (${mine.length})</div>
       ${mine.length ? '<div class="list">' + mine.map(itemRow).join('') + '</div>' : emptyBox('📦', '아직 올린 물건이 없어요.')}`;
     document.getElementById('rowDong').onclick = () => openSheet('내 동네 선택', state.meta.dongs.map((d) => [d, d]), m.dong, async (v) => {
-      try { state.me = await api('/me', { method: 'PATCH', body: { dong: v } }); toast('동네를 변경했어요'); viewMe(); } catch (e) { toast(e.message); }
+      try { dongChanged(await api('/me', { method: 'PATCH', body: { dong: v } })); viewMe(); } catch (e) { toast(e.message); }
     });
+    document.getElementById('rowReviews').onclick = () => go('#/user/' + m.id);
+    const rowNotif = document.getElementById('rowNotif');
+    if (rowNotif) rowNotif.onclick = async () => {
+      if (Notification.permission === 'denied') return toast('브라우저 설정에서 이 사이트의 알림을 허용해 주세요');
+      if (Notification.permission === 'granted') return toast('이미 켜져 있어요. 끄려면 브라우저 설정에서 바꿔 주세요');
+      try { await Notification.requestPermission(); } catch {}
+      viewMe();
+    };
     document.getElementById('rowOut').onclick = async () => {
       try { await api('/auth/logout', { method: 'POST' }); } catch {}
+      disconnectWs();
       state.me = null; state.cat = ''; state.q = ''; state.homeScroll = 0;
       go('#/login');
     };
+    document.getElementById('rowBlocks').onclick = () => go('#/blocks');
+    document.getElementById('rowDel').onclick = () => askPassword(
+      '회원 탈퇴', '탈퇴하면 내 게시글, 관심 목록, 채팅, 받은 매너 평가가 모두 삭제되고 되돌릴 수 없어요.', '탈퇴하기',
+      async (password) => {
+        await api('/me/delete', { method: 'POST', body: { password } });
+        disconnectWs();
+        state.me = null; state.cat = ''; state.q = ''; state.homeScroll = 0;
+        go('#/login'); setTimeout(() => toast('탈퇴가 완료됐어요'), 150);
+      });
     document.getElementById('rowNick').onclick = () => askText('닉네임 변경', m.nickname, async (n) => {
       try { state.me = await api('/me', { method: 'PATCH', body: { nickname: n } }); toast('닉네임을 변경했어요'); viewMe(); } catch (e) { toast(e.message); }
     }, '2~12자로 입력해 주세요');
   } catch (e) { document.getElementById('main').innerHTML = emptyBox('⚠️', esc(e.message)); }
 }
 
+// ───────── 화면: 차단 관리 ─────────
+function viewBlocks() {
+  shell({ title: '<h1>차단 관리</h1>', left: backBtn, narrow: true, body: '<div class="loading">불러오는 중…</div>' });
+  const draw = async () => {
+    const main = document.getElementById('main'); if (!main) return;
+    try {
+      const list = await api('/blocks');
+      main.innerHTML = list.length
+        ? list.map((u) => `<div class="blockrow"><div class="avatar">🧑</div><div class="mid"><div style="font-weight:700">${esc(u.nickname)}</div><div style="font-size:12px;color:var(--sub)">${esc(u.dong)}</div></div><button class="btn gray" data-id="${u.id}">해제</button></div>`).join('')
+        : emptyBox('🚫', '차단한 사용자가 없어요.');
+      main.querySelectorAll('.blockrow .btn').forEach((b) => (b.onclick = async () => {
+        b.disabled = true;
+        try { await api(`/users/${b.dataset.id}/block`, { method: 'DELETE' }); toast('차단을 해제했어요'); draw(); }
+        catch (e) { toast(e.message); b.disabled = false; }
+      }));
+    } catch (e) { main.innerHTML = emptyBox('⚠️', esc(e.message)); }
+  };
+  draw();
+}
+
 // ───────── 화면: 로그인 / 회원가입 ─────────
 function finishLogin(user) {
   try { sessionStorage.removeItem('pendingEmail'); } catch {}
   state.me = user; state.cat = ''; state.q = ''; state.homeScroll = 0;
+  connectWs();
   go('#/');
 }
 function viewLogin(mode = 'login', resume = false) {
@@ -526,7 +712,10 @@ function viewLogin(mode = 'login', resume = false) {
       ${signup ? `<label>내 동네<select id="dongsel">${state.meta.dongs.map((d) => `<option>${esc(d)}</option>`).join('')}</select></label>` : ''}
       <p class="err" id="err"></p>
       <button class="btn" id="authbtn">${signup ? '가입하고 시작하기' : '로그인'}</button>
+      ${!signup && state.meta.passwordReset ? '<button type="button" class="linkbtn" id="forgot">비밀번호를 잊으셨나요?</button>' : ''}
     </form></div></main>`;
+  const forgot = document.getElementById('forgot');
+  if (forgot) forgot.onclick = () => viewReset(val('email'));
   document.querySelectorAll('.seg button').forEach((b) => (b.onclick = () => viewLogin(b.dataset.m)));
   document.getElementById('authform').onsubmit = async (e) => {
     e.preventDefault();
@@ -542,6 +731,77 @@ function viewLogin(mode = 'login', resume = false) {
     } catch (ex) { err.textContent = ex.message; btn.disabled = false; }
   };
   document.getElementById('email').focus();
+}
+
+// ───────── 화면: 비밀번호 재설정 (이메일 → 코드 + 새 비밀번호) ─────────
+function viewReset(prefill = '') {
+  clearInterval(poller);
+  $app.className = 'narrow';
+  $app.innerHTML = `<main id="main"><div class="auth">
+    <div class="logo">🔑</div><h1>비밀번호 재설정</h1>
+    <p class="sub">가입한 이메일로<br>6자리 코드를 보내 드려요</p>
+    <form id="rform" novalidate>
+      <label>이메일<input type="email" id="email" autocomplete="email" placeholder="example@email.com" value="${esc(prefill)}"></label>
+      <p class="err" id="err"></p>
+      <button class="btn" id="rbtn">코드 받기</button>
+      <button type="button" class="linkbtn" id="back">로그인으로 돌아가기</button>
+    </form></div></main>`;
+  document.getElementById('back').onclick = () => viewLogin('login');
+  document.getElementById('rform').onsubmit = async (e) => {
+    e.preventDefault();
+    const err = document.getElementById('err'), btn = document.getElementById('rbtn');
+    err.textContent = ''; btn.disabled = true;
+    const email = val('email');
+    try {
+      const r = await api('/auth/reset/request', { method: 'POST', body: { email } });
+      viewResetConfirm(email.toLowerCase(), r.resendAfterSec);
+    } catch (ex) { err.textContent = ex.message; btn.disabled = false; }
+  };
+  document.getElementById('email').focus();
+}
+function viewResetConfirm(email, wait = 60) {
+  clearInterval(poller);
+  $app.className = 'narrow';
+  $app.innerHTML = `<main id="main"><div class="auth">
+    <div class="logo">✉️</div><h1>새 비밀번호 설정</h1>
+    <p class="sub"><b>${esc(email)}</b>로 보낸<br>6자리 코드와 새 비밀번호를 입력해 주세요</p>
+    <form id="cform" novalidate>
+      <input id="ccode" class="code-input" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+      <label>새 비밀번호<input type="password" id="npw" autocomplete="new-password" placeholder="8자 이상"></label>
+      <p class="err" id="err"></p>
+      <button class="btn" id="cbtn">비밀번호 바꾸기</button>
+      <button type="button" class="btn gray" id="resend"></button>
+      <button type="button" class="linkbtn" id="back">로그인으로 돌아가기</button>
+    </form>
+    <p class="hint">가입된 이메일이라면 코드를 보냈어요. 메일이 안 보이면 스팸함도 확인해 주세요.<br>코드는 10분 동안 유효해요.</p></div></main>`;
+  const err = document.getElementById('err'), resend = document.getElementById('resend'), cbtn = document.getElementById('cbtn');
+  let left = wait;
+  const tick = () => {
+    resend.disabled = left > 0;
+    resend.textContent = left > 0 ? `코드 다시 받기 (${left}초)` : '코드 다시 받기';
+    if (left > 0) left -= 1;
+  };
+  tick(); poller = setInterval(tick, 1000);
+  const code = document.getElementById('ccode');
+  code.oninput = () => { code.value = code.value.replace(/\D/g, '').slice(0, 6); };
+  document.getElementById('cform').onsubmit = async (e) => {
+    e.preventDefault(); err.textContent = '';
+    const password = document.getElementById('npw').value;
+    if (code.value.length !== 6) { err.textContent = '6자리 숫자를 입력해 주세요'; return; }
+    if (password.length < 8) { err.textContent = '비밀번호는 8자 이상 입력해 주세요'; return; }
+    cbtn.disabled = true;
+    try {
+      await api('/auth/reset/confirm', { method: 'POST', body: { email, code: code.value, password } });
+      viewLogin('login'); toast('비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요');
+    } catch (ex) { err.textContent = ex.message; cbtn.disabled = false; }
+  };
+  resend.onclick = async () => {
+    err.textContent = ''; resend.disabled = true;
+    try { const r = await api('/auth/reset/request', { method: 'POST', body: { email } }); left = r.resendAfterSec; toast('코드를 다시 보냈어요'); code.value = ''; code.focus(); }
+    catch (ex) { err.textContent = ex.message; left = 0; }
+  };
+  document.getElementById('back').onclick = () => viewLogin('login');
+  code.focus();
 }
 
 // ───────── 화면: 이메일 인증 ─────────
@@ -589,10 +849,234 @@ function viewVerify(email, wait = 60) {
   code.focus();
 }
 
+// ───────── 실시간 연결(WebSocket) · 알림 ─────────
+let ws = null, wsTimer = null, wsDelay = 1000, wsWanted = false;
+const wsOpen = () => Boolean(ws && ws.readyState === 1);
+function connectWs() {
+  wsWanted = true;
+  if (ws && (ws.readyState === 0 || ws.readyState === 1)) return;
+  let mine;
+  try { mine = ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`); }
+  catch { return scheduleWs(); }
+  mine.onopen = () => { wsDelay = 1000; refreshUnread(); };
+  mine.onmessage = (e) => { let d; try { d = JSON.parse(e.data); } catch { return; } onRealtime(d); };
+  mine.onclose = () => { if (ws === mine) ws = null; if (wsWanted && state.me) scheduleWs(); };
+  mine.onerror = () => {};
+}
+function scheduleWs() { clearTimeout(wsTimer); wsTimer = setTimeout(connectWs, wsDelay); wsDelay = Math.min(wsDelay * 2, 30000); }
+function disconnectWs() {
+  wsWanted = false; clearTimeout(wsTimer);
+  if (ws) { const w = ws; ws = null; w.close(); }
+  setUnread(0);
+}
+setInterval(() => { if (wsOpen()) ws.send('ping'); }, 25000); // 연결이 놀고 있다고 끊기지 않게
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || !state.me) return;
+  connectWs(); refreshUnread();
+  if (chatListener) api(`/chats/${chatListener.id}/read`, { method: 'POST' }).catch(() => {});
+});
+window.addEventListener('online', () => { if (state.me) connectWs(); });
+
+function setUnread(n) {
+  state.unread = n;
+  const b = document.querySelector('nav.tabs .nbadge');
+  if (b) { b.hidden = !n; b.textContent = n > 99 ? '99+' : n; }
+  document.title = (n ? `(${n}) ` : '') + '당근 클론';
+}
+async function refreshUnread() {
+  if (!state.me) return;
+  try { setUnread((await api('/unread', { noRedirect: true })).unread); } catch {}
+}
+const notifLabel = () => ('Notification' in window ? { granted: '켜짐', denied: '차단됨', default: '꺼짐' }[Notification.permission] : '지원 안 함');
+// 화면이 가려져 있을 때만 브라우저(OS) 알림을 띄워요. 화면을 보고 있으면 앱 안 알림만 나와요.
+function osNotify(title, body, hash) {
+  if (!document.hidden || !('Notification' in window) || Notification.permission !== 'granted') return;
+  try { const n = new Notification(title, { body, tag: 'dg-' + hash }); n.onclick = () => { window.focus(); go(hash); n.close(); }; } catch {}
+}
+function onRealtime(d) {
+  if (!state.me) return;
+  if (d.type === 'message') {
+    const inRoom = chatListener && chatListener.id === d.chatId;
+    if (inRoom) chatListener.add(d.message);
+    if (d.message.senderId === state.me.id) return;
+    if (inRoom && !document.hidden) { api(`/chats/${d.chatId}/read`, { method: 'POST' }).catch(() => {}); return; }
+    setUnread(state.unread + 1);
+    if (location.hash === '#/chats') viewChats();
+    if (!inRoom) toast(`💬 ${d.from.nickname}: ${d.message.text}`, { hash: '#/chat/' + d.chatId });
+    osNotify(`${d.from.nickname}님의 메시지`, d.message.text, '#/chat/' + d.chatId);
+  } else if (d.type === 'trade') {
+    toast(`🤝 ${d.from}님과 '${d.itemTitle}' 거래가 완료됐어요. 후기를 남겨 보세요`, { hash: '#/item/' + d.itemId });
+    osNotify('거래가 완료됐어요', `${d.itemTitle} — 후기를 남겨 보세요`, '#/item/' + d.itemId);
+  } else if (d.type === 'review') {
+    toast(`⭐ ${d.from}님이 후기를 남겼어요 (${d.rating}점)`, { hash: '#/user/' + state.me.id });
+    osNotify('새 거래 후기가 도착했어요', `${d.from}님 · ${d.rating}점`, '#/user/' + state.me.id);
+  } else if (d.type === 'kicked') {
+    disconnectWs(); state.me = null; go('#/login');
+    setTimeout(() => toast('이용이 정지된 계정이에요'), 200);
+  }
+}
+
+// ───────── 거래 후기 ─────────
+const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
+async function loadTrade(it) {
+  try {
+    const { trade } = await api(`/items/${it.id}/trade`);
+    const box = document.getElementById('tradebox'); if (!box || !trade) return;
+    const o = trade.other;
+    box.innerHTML = `<div class="tradebox"><div>🤝 <b>${esc(o.nickname)}</b>님과 거래를 완료했어요</div>
+      ${trade.theirReview ? `<div class="rv"><span class="stars">${stars(trade.theirReview.rating)}</span> ${esc(trade.theirReview.comment)}<small>${esc(o.nickname)}님이 남긴 후기</small></div>` : ''}
+      ${trade.myReview
+        ? `<div class="rv"><span class="stars">${stars(trade.myReview.rating)}</span> ${esc(trade.myReview.comment)}<small>내가 남긴 후기</small></div>`
+        : '<button class="btn" id="revbtn" style="width:100%;margin-top:8px">후기 남기기</button>'}</div>`;
+    const rb = document.getElementById('revbtn');
+    if (rb) rb.onclick = () => reviewFlow(it.id, o.nickname, () => loadTrade(it));
+  } catch { /* 후기 영역만 비어 있을 뿐 화면은 정상이에요 */ }
+}
+function reviewFlow(itemId, nickname, done) {
+  let rating = 5;
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<form class="sheet"><h3>${esc(nickname)}님과의 거래는 어땠나요?</h3>
+    <div class="starpick">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-n="${n}" aria-label="${n}점">★</button>`).join('')}</div>
+    <textarea class="dlg-input" maxlength="200" rows="3" placeholder="한 줄 후기를 남겨 주세요 (선택)"></textarea>
+    <p class="dlg-hint" id="rverr" style="color:var(--red);min-height:18px"></p>
+    <div class="dlg-btns"><button type="button" class="btn gray" data-x>취소</button><button class="btn" id="rvok">등록</button></div></form>`;
+  const paint = () => bg.querySelectorAll('.starpick button').forEach((b) => b.classList.toggle('on', Number(b.dataset.n) <= rating));
+  paint();
+  bg.onclick = (e) => {
+    if (e.target === bg || e.target.hasAttribute('data-x')) bg.remove();
+    const s = e.target.closest('.starpick button'); if (s) { rating = Number(s.dataset.n); paint(); }
+  };
+  bg.querySelector('form').onsubmit = async (e) => {
+    e.preventDefault();
+    const ok = bg.querySelector('#rvok'); ok.disabled = true;
+    try {
+      await api(`/items/${itemId}/trade-review`, { method: 'POST', body: { rating, comment: bg.querySelector('textarea').value.trim() } });
+      bg.remove(); toast('후기를 남겼어요'); done();
+    } catch (ex) { bg.querySelector('#rverr').textContent = ex.message; ok.disabled = false; }
+  };
+  $app.appendChild(bg);
+}
+
+// ───────── 화면: 프로필 (매너온도 · 받은 거래 후기 · 판매 상품) ─────────
+async function viewUser(id) {
+  shell({ title: '<h1>프로필</h1>', left: backBtn, narrow: true, body: '<div class="loading">불러오는 중…</div>' });
+  try {
+    const [p, items] = await Promise.all([api(`/users/${id}/profile`), api('/items?seller=' + id)]);
+    const main = document.getElementById('main'); if (!main) return;
+    main.innerHTML = `
+      <div class="profile"><div class="avatar">🧑</div><div><div class="nm">${esc(p.nickname)}${p.id === state.me.id ? ' <small style="font-weight:400;color:var(--sub);font-size:12px">(나)</small>' : ''}</div>
+        <div style="color:var(--sub);font-size:13px">${esc(p.dong)} · 판매 ${p.soldCount}건 · 구매 ${p.boughtCount}건</div></div></div>
+      <div class="manner-card"><div style="font-size:13px;color:var(--sub)">매너온도</div>
+        <div class="big"><b style="color:${mannerColor(p.manner)}">${p.manner.toFixed(1)}℃</b></div>${mannerBar(p.manner)}
+        <div class="rating-sum">${p.reviewAvg === null ? '<span style="color:var(--sub)">아직 받은 거래 후기가 없어요</span>'
+          : `<span class="stars">${stars(Math.round(p.reviewAvg))}</span> <b>${p.reviewAvg.toFixed(1)}</b> <span style="color:var(--sub)">(후기 ${p.reviewCount}개)</span>`}</div></div>
+      <div class="section-title">받은 거래 후기 (${p.reviewCount})</div>
+      ${p.reviews.length ? p.reviews.map((r) => `<div class="rvrow"><div class="top"><span class="stars">${stars(r.rating)}</span><span>${esc(r.reviewer.nickname)}</span><small>${ago(r.createdAt)}</small></div>
+          <div class="cm">${esc(r.comment) || '<span style="color:var(--sub)">(남긴 글 없음)</span>'}</div><div class="it">${esc(r.itemTitle)}</div></div>`).join('')
+        : emptyBox('📝', '거래가 끝나면 서로 후기를 남길 수 있어요.')}
+      <div class="section-title">판매 상품 (${items.length})</div>
+      ${items.length ? '<div class="list">' + items.map(itemRow).join('') + '</div>' : emptyBox('📦', '판매 중인 물건이 없어요.')}`;
+  } catch (e) { const m = document.getElementById('main'); if (m) m.innerHTML = emptyBox('😢', esc(e.message)); }
+}
+
+// ───────── 화면: 관리자 (#/admin, 서버의 ADMIN_TOKEN으로 들어가요) ─────────
+async function adminApi(path, opts = {}) {
+  let token = ''; try { token = sessionStorage.getItem('adminToken') || ''; } catch {}
+  const res = await fetch('/api' + path, {
+    method: opts.method || 'GET',
+    headers: { 'X-Admin-Token': token, ...(opts.body ? { 'Content-Type': 'application/json' } : {}) },
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(data.error || '문제가 발생했어요'), { status: res.status });
+  return data;
+}
+function viewAdmin(tab = 'reports', q = '') {
+  let token = ''; try { token = sessionStorage.getItem('adminToken') || ''; } catch {}
+  if (!token) {
+    shell({ title: '<h1>🛠 관리자</h1>', left: backBtn, narrow: true, body: `<form class="adminlogin" id="aform">
+      <p style="margin:0;color:var(--sub);font-size:13px;line-height:1.6">서버에 설정한 관리자 토큰(<code>ADMIN_TOKEN</code>)을 입력해 주세요.<br>이 브라우저 탭을 닫으면 지워져요.</p>
+      <input class="dlg-input" type="password" id="atoken" autocomplete="off" placeholder="관리자 토큰"><p class="dlg-hint" id="aerr" style="color:var(--red);min-height:18px;margin:0"></p>
+      <button class="btn">들어가기</button></form>` });
+    document.getElementById('aform').onsubmit = async (e) => {
+      e.preventDefault();
+      try { sessionStorage.setItem('adminToken', document.getElementById('atoken').value.trim()); } catch {}
+      try { await adminApi('/admin/stats'); viewAdmin(); }
+      catch (ex) { try { sessionStorage.removeItem('adminToken'); } catch {} document.getElementById('aerr').textContent = ex.message; }
+    };
+    return;
+  }
+  const TABS = [['reports', '신고 대기'], ['done', '처리한 신고'], ['users', '사용자'], ['items', '게시글']];
+  shell({
+    title: '<h1>🛠 관리자</h1>', left: backBtn,
+    right: '<button class="iconbtn" id="alogout" aria-label="관리자 로그아웃" title="관리자 로그아웃">⎋</button>',
+    body: `<div class="astats" id="astats"></div>
+      <div class="chips">${TABS.map(([k, l]) => `<button class="chip ${tab === k ? 'on' : ''}" data-t="${k}">${l}</button>`).join('')}</div>
+      ${tab === 'users' || tab === 'items' ? `<div class="search"><input id="aq" placeholder="${tab === 'users' ? '닉네임·이메일 검색' : '제목·판매자 검색'}" value="${esc(q)}"></div>` : ''}
+      <div id="alist"><div class="loading">불러오는 중…</div></div>`,
+  });
+  const fail = (e) => {
+    if (e.status === 401) { try { sessionStorage.removeItem('adminToken'); } catch {} viewAdmin(); toast(e.message); }
+    else { const l = document.getElementById('alist'); if (l) l.innerHTML = emptyBox('⚠️', esc(e.message)); }
+  };
+  const act = (fn, msg) => async () => { try { await fn(); toast(msg); viewAdmin(tab, q); } catch (e) { if (e.status === 401) fail(e); else toast(e.message); } };
+  document.getElementById('alogout').onclick = () => { try { sessionStorage.removeItem('adminToken'); } catch {} viewAdmin(); };
+  document.querySelectorAll('.chips .chip').forEach((b) => (b.onclick = () => viewAdmin(b.dataset.t)));
+  const aq = document.getElementById('aq');
+  if (aq) { let t; aq.oninput = () => { clearTimeout(t); t = setTimeout(() => viewAdmin(tab, aq.value.trim()), 350); }; if (q) { aq.focus(); aq.setSelectionRange(q.length, q.length); } }
+
+  adminApi('/admin/stats').then((s) => {
+    const el = document.getElementById('astats'); if (!el) return;
+    el.innerHTML = [['가입자', s.users], ['게시글', s.items], ['채팅 메시지', s.messages], ['접속 중', s.online], ['거래 완료', s.trades], ['처리 대기 신고', s.openReports], ['정지 계정', s.bans], ['채팅방', s.chats]]
+      .map(([l, n]) => `<div><b>${Number(n).toLocaleString('ko-KR')}</b>${l}</div>`).join('');
+  }).catch(fail);
+
+  const list = () => document.getElementById('alist');
+  const reasonLine = (r) => r.target.kind === 'item'
+    ? `게시글 <a href="#/item/${r.target.id}">‘${esc(r.target.title)}’</a> · 판매자 ${esc(r.target.nickname)}` : `사용자 <b>${esc(r.target.nickname)}</b>`;
+  const RES = { dismiss: '기각', ban_user: '계정 정지', delete_item: '글 삭제' };
+  if (tab === 'reports' || tab === 'done') {
+    adminApi('/admin/reports' + (tab === 'done' ? '?status=done' : '')).then((rows) => {
+      list().innerHTML = rows.length ? rows.map((r) => `<div class="arow" data-id="${r.id}">
+        <div><b>${esc(r.reasonLabel)}</b> <small>${ago(r.createdAt)} · 신고자 ${esc(r.reporter)}</small>${r.resolution ? `<span class="tag">${RES[r.resolution] || esc(r.resolution)}</span>` : ''}</div>
+        <div>${reasonLine(r)}</div>
+        ${r.resolution ? '' : `<div class="acts"><button class="btn gray" data-a="dismiss">기각</button>
+          ${r.target.kind === 'item' ? '<button class="btn red" data-a="delete_item">글 삭제</button>' : ''}<button class="btn red" data-a="ban_user">계정 정지</button></div>`}</div>`).join('')
+        : emptyBox(tab === 'done' ? '📭' : '🎉', tab === 'done' ? '처리한 신고가 없어요.' : '처리할 신고가 없어요.');
+      list().querySelectorAll('[data-a]').forEach((b) => (b.onclick = () => {
+        const id = b.closest('.arow').dataset.id, a = b.dataset.a;
+        const label = { dismiss: '이 신고를 기각할까요?', delete_item: '신고된 게시글을 삭제할까요?', ban_user: '신고 대상 계정을 정지할까요?' }[a];
+        const detail = { dismiss: '', delete_item: '삭제하면 되돌릴 수 없고, 이 글에 대한 신고도 함께 사라져요.', ban_user: '로그인이 풀리고 다시 로그인할 수 없으며 이 사용자의 글이 숨겨져요. 사용자 탭에서 해제할 수 있어요.' }[a];
+        askConfirm(label, '확인', act(() => adminApi(`/admin/reports/${id}/resolve`, { method: 'POST', body: { action: a } }), '처리했어요'), detail);
+      }));
+    }).catch(fail);
+  } else if (tab === 'users') {
+    adminApi('/admin/users?q=' + encodeURIComponent(q)).then((rows) => {
+      list().innerHTML = rows.length ? rows.map((u) => `<div class="arow"><div><b>${esc(u.nickname)}</b>${u.demo ? ' <small>(데모)</small>' : ''}${u.banned ? '<span class="tag">정지</span>' : ''}</div>
+        <div><small>${esc(u.email)} · ${esc(u.dong)} · 글 ${u.itemCount}개 · 신고 ${u.reportCount}건 · 가입 ${ago(u.createdAt)}</small></div>
+        <div class="acts">${u.banned ? `<button class="btn gray" data-un="${u.id}">정지 해제</button>` : `<button class="btn red" data-ban="${u.id}" data-nick="${esc(u.nickname)}">계정 정지</button>`}</div></div>`).join('')
+        : emptyBox('🔍', '검색 결과가 없어요.');
+      list().querySelectorAll('[data-un]').forEach((b) => (b.onclick = act(() => adminApi(`/admin/users/${b.dataset.un}/ban`, { method: 'DELETE' }), '정지를 해제했어요')));
+      list().querySelectorAll('[data-ban]').forEach((b) => (b.onclick = () => askConfirm(`${b.dataset.nick}님을 정지할까요?`, '정지',
+        act(() => adminApi(`/admin/users/${b.dataset.ban}/ban`, { method: 'POST', body: { reason: '관리자 조치' } }), '정지했어요'), '로그인이 풀리고 글이 숨겨져요.')));
+    }).catch(fail);
+  } else {
+    adminApi('/admin/items?q=' + encodeURIComponent(q)).then((rows) => {
+      list().innerHTML = rows.length ? rows.map((i) => `<div class="arow"><div><b>${esc(i.title)}</b> <small>${won(i.price)} · ${esc(i.dong)}</small></div>
+        <div><small>판매자 ${esc(i.seller.nickname)} · ${i.status === 'sale' ? '판매중' : i.status === 'reserved' ? '예약중' : '거래완료'} · ${ago(i.createdAt)}</small></div>
+        <div class="acts"><button class="btn gray" onclick="go('#/item/${i.id}')">보기</button><button class="btn red" data-del="${i.id}">삭제</button></div></div>`).join('')
+        : emptyBox('🔍', '검색 결과가 없어요.');
+      list().querySelectorAll('[data-del]').forEach((b) => (b.onclick = () => askConfirm('이 게시글을 삭제할까요?', '삭제',
+        act(() => adminApi(`/admin/items/${b.dataset.del}`, { method: 'DELETE' }), '삭제했어요'), '되돌릴 수 없어요.')));
+    }).catch(fail);
+  }
+}
+
 // ───────── 라우터 ─────────
 async function router() {
   const h = location.hash || '#/';
   let m;
+  if (h === '#/admin') return viewAdmin(); // 관리자 화면은 로그인과 별개로 관리자 토큰으로 들어가요
   if (!state.me && h !== '#/login') return go('#/login');
   if (state.me && h === '#/login') return go('#/');
   if (h === '#/login') return viewLogin('login', true);
@@ -601,8 +1085,11 @@ async function router() {
   if (h === '#/likes') return viewLikes();
   if (h === '#/chats') return viewChats();
   if (h === '#/me') return viewMe();
+  if (h === '#/blocks') return viewBlocks();
   if ((m = h.match(/^#\/item\/(\d+)$/))) return viewItem(m[1]);
+  if ((m = h.match(/^#\/edit\/(\d+)$/))) return viewWrite(m[1]);
   if ((m = h.match(/^#\/chat\/(\d+)$/))) return viewChat(m[1]);
+  if ((m = h.match(/^#\/user\/(\d+)$/))) return viewUser(m[1]);
   go('#/');
 }
 window.addEventListener('hashchange', router);
@@ -610,6 +1097,7 @@ window.addEventListener('hashchange', router);
   try { state.meta = await api('/meta'); }
   catch { $app.innerHTML = emptyBox('⚠️', '서버에 연결할 수 없어요.<br>잠시 후 다시 시도해 주세요.'); return; }
   try { state.me = await api('/me', { noRedirect: true }); } catch { state.me = null; }
+  if (state.me) connectWs();
   router();
 })();
 </script>

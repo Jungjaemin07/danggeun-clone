@@ -4,12 +4,19 @@
 // 설정이 없으면 null을 돌려주고, 개발 모드에서는 서버 터미널에 코드를 출력하는 consoleMailer를 씁니다.
 'use strict';
 
-function buildMessage(code, appName) {
-  const subject = `[${appName}] 이메일 인증 코드 ${code}`;
-  const text = `${appName} 이메일 인증 코드: ${code}\n\n10분 안에 입력해 주세요.\n본인이 요청하지 않았다면 이 메일을 무시해 주세요.`;
+// purpose: 'signup'(가입 인증) | 'reset'(비밀번호 재설정)
+const COPY = {
+  signup: { label: '이메일 인증 코드', lead: '아래 인증 코드를 입력해 가입을 완료해 주세요.' },
+  reset: { label: '비밀번호 재설정 코드', lead: '아래 코드를 입력해 비밀번호를 재설정해 주세요.' },
+};
+
+function buildMessage(code, appName, purpose = 'signup') {
+  const c = COPY[purpose] || COPY.signup;
+  const subject = `[${appName}] ${c.label} ${code}`;
+  const text = `${appName} ${c.label}: ${code}\n\n10분 안에 입력해 주세요.\n본인이 요청하지 않았다면 이 메일을 무시해 주세요.`;
   const html = `<div style="font-family:-apple-system,'Malgun Gothic',sans-serif;max-width:420px;margin:0 auto;padding:24px">
     <h2 style="margin:0 0 12px">🥕 ${appName}</h2>
-    <p style="margin:0 0 16px;color:#495057">아래 인증 코드를 입력해 가입을 완료해 주세요.</p>
+    <p style="margin:0 0 16px;color:#495057">${c.lead}</p>
     <div style="font-size:34px;font-weight:800;letter-spacing:8px;background:#fff1e8;color:#ff6f0f;text-align:center;padding:18px;border-radius:12px">${code}</div>
     <p style="margin:16px 0 0;color:#868e96;font-size:13px">10분 동안 유효해요. 본인이 요청하지 않았다면 이 메일을 무시해 주세요.</p></div>`;
   return { subject, text, html };
@@ -26,14 +33,14 @@ function createMailer(env = process.env) {
     let transport;
     return {
       provider,
-      async sendCode(to, code) {
+      async sendCode(to, code, purpose) {
         if (!transport) {
           transport = require('nodemailer').createTransport({
             service: 'gmail', auth: { user, pass },
             connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 15_000,
           });
         }
-        const m = buildMessage(code, appName);
+        const m = buildMessage(code, appName, purpose);
         await transport.sendMail({ from: `"${appName}" <${user}>`, to, subject: m.subject, text: m.text, html: m.html });
       },
     };
@@ -45,8 +52,8 @@ function createMailer(env = process.env) {
     if (!key || !from) return null;
     return {
       provider,
-      async sendCode(to, code) {
-        const m = buildMessage(code, appName);
+      async sendCode(to, code, purpose) {
+        const m = buildMessage(code, appName, purpose);
         const res = await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
@@ -63,7 +70,9 @@ function createMailer(env = process.env) {
 // 개발 전용: 실제 메일 대신 서버 터미널에 코드를 보여줍니다.
 const consoleMailer = {
   provider: 'console',
-  async sendCode(to, code) { console.log(`[개발 모드] ${to} 인증 코드: ${code}`); },
+  async sendCode(to, code, purpose) {
+    console.log(`[개발 모드] ${to} ${purpose === 'reset' ? '비밀번호 재설정 코드' : '인증 코드'}: ${code}`);
+  },
 };
 
 module.exports = { createMailer, consoleMailer };

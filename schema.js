@@ -70,6 +70,72 @@ const DDL = [
     created_at BIGINT NOT NULL,
     PRIMARY KEY (reviewer_id, target_id)
   )`,
+  // 비밀번호 재설정 코드. 가입된 이메일에만 만들어져요.
+  `CREATE TABLE IF NOT EXISTS password_resets (
+    email TEXT PRIMARY KEY,
+    code_hash TEXT NOT NULL,
+    expires_at BIGINT NOT NULL,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    last_sent_at BIGINT NOT NULL
+  )`,
+  // 사용자 차단: blocker가 blocked를 차단
+  `CREATE TABLE IF NOT EXISTS blocks (
+    blocker_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    blocked_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at BIGINT NOT NULL,
+    PRIMARY KEY (blocker_id, blocked_id)
+  )`,
+  // 신고: 게시글(item_id) 또는 사용자(user_id) 중 하나만 채워져요.
+  `CREATE TABLE IF NOT EXISTS reports (
+    id BIGSERIAL PRIMARY KEY,
+    reporter_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    item_id BIGINT REFERENCES items(id) ON DELETE CASCADE,
+    user_id BIGINT REFERENCES users(id) ON DELETE CASCADE,
+    reason TEXT NOT NULL,
+    created_at BIGINT NOT NULL,
+    CHECK ((item_id IS NOT NULL AND user_id IS NULL) OR (item_id IS NULL AND user_id IS NOT NULL))
+  )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS uq_reports_item ON reports (reporter_id, item_id) WHERE item_id IS NOT NULL`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS uq_reports_user ON reports (reporter_id, user_id) WHERE user_id IS NOT NULL`,
+  // 채팅방별 "어디까지 읽었는지" (안 읽은 메시지 수 계산용)
+  `CREATE TABLE IF NOT EXISTS chat_reads (
+    chat_id BIGINT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
+    user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    last_read_id BIGINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (chat_id, user_id)
+  )`,
+  // 거래 완료 기록: 게시글 하나당 한 건 (누가 샀는지)
+  `CREATE TABLE IF NOT EXISTS trades (
+    item_id BIGINT PRIMARY KEY REFERENCES items(id) ON DELETE CASCADE,
+    buyer_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    seller_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at BIGINT NOT NULL
+  )`,
+  // 거래 후기: 거래 당사자가 서로에게 별점(1~5)과 한 줄 후기를 남겨요
+  `CREATE TABLE IF NOT EXISTS trade_reviews (
+    id BIGSERIAL PRIMARY KEY,
+    item_id BIGINT NOT NULL REFERENCES items(id) ON DELETE CASCADE,
+    reviewer_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    target_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    rating INTEGER NOT NULL,
+    comment TEXT NOT NULL DEFAULT '',
+    created_at BIGINT NOT NULL,
+    UNIQUE (item_id, reviewer_id)
+  )`,
+  // 이용 정지된 계정 (관리자가 지정)
+  `CREATE TABLE IF NOT EXISTS bans (
+    user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    reason TEXT NOT NULL DEFAULT '',
+    created_at BIGINT NOT NULL
+  )`,
+  // 관리자가 처리한 신고
+  `CREATE TABLE IF NOT EXISTS report_resolutions (
+    report_id BIGINT PRIMARY KEY REFERENCES reports(id) ON DELETE CASCADE,
+    action TEXT NOT NULL,
+    created_at BIGINT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_trade_reviews_target ON trade_reviews (target_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_blocks_blocked ON blocks (blocked_id)`,
   `CREATE INDEX IF NOT EXISTS idx_items_dong_created ON items (dong, created_at)`,
   `CREATE INDEX IF NOT EXISTS idx_items_seller ON items (seller_id)`,
   `CREATE INDEX IF NOT EXISTS idx_chats_buyer ON chats (buyer_id)`,

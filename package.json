@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --env-file=.env server.js",
-    "test": "node --no-warnings test/run.js"
+    "test": "node --no-warnings test/run.js && node --no-warnings test/features.js",
+    "reports": "node --env-file=.env reports.js"
   },
   "dependencies": {
     "nodemailer": "^6.9.16",
